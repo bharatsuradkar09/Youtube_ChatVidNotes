@@ -37,7 +37,7 @@ def get_transcript(video_id,language):
     try:
         transcript = yt_api.fetch(video_id,language)
         full_transcript = " ".join([i.text for i in transcript])
-        time.sleep(10)
+        time.sleep(30)
         return full_transcript
     except Exception as e:
         st.error(f"Error fetching video {e}")
@@ -166,5 +166,6 @@ def rag_answer(question,vectorestore):
     chain = prompt | llm
     response = chain.invoke({'context' : context_text,'question' : question })
     return response.content
+
 
 
