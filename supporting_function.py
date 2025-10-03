@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import re
 import streamlit as st
 from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api.proxies import WebshareProxyConfig
 from langchain_google_genai import ChatGoogleGenerativeAI,GoogleGenerativeAIEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -27,7 +28,12 @@ def extract_video_id(url):
 
 #function to get transcript from the video
 def get_transcript(video_id,language):
-    yt_api = YouTubeTranscriptApi()
+    yt_api = YouTubeTranscriptApi(
+        proxy_config=WebshareProxyConfig(
+            proxy_username='vvmprclp',
+            proxy_password='c0kqjag198qb'
+        )
+      )
     try:
         transcript = yt_api.fetch(video_id,language)
         full_transcript = " ".join([i.text for i in transcript])
@@ -160,4 +166,5 @@ def rag_answer(question,vectorestore):
     chain = prompt | llm
     response = chain.invoke({'context' : context_text,'question' : question })
     return response.content
+
 
